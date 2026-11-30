@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chef Orleans Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, loud street-food poster — like the Chef Orleans flyers
+IDEA: a printed takeaway menu board, red brush strokes on black and cream
+PICTURE: the Chef Orleans logo
+COLOUR and TYPE: Orleans red #d7141a, black #141414, yolk yellow #ffc21a; juices in leaf green. Anton + Poppins + Kalam
+LAYOUT: hero, sticky tab row, menu sections as price rows, details form in one calm column, footer credit
+*/
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#111);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f5efe6);--mute:light-dark(#5b5550,#b7afa5);--red:#d7141a;--yel:#ffc21a;--grn:light-dark(#1f6b35,#5fcf7f);--line:light-dark(#e7ddd0,#2e2e2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.steam{animation:none!important}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+header{background:#141414;color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.tag{font-family:Kalam,cursive;color:var(--yel);font-size:20px;margin:0}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,8vw,64px);line-height:1.02;margin:6px 0 10px;letter-spacing:.5px;text-wrap:balance}
+h1 span{color:var(--red);display:block}
+.sub{color:#d8d0c6;margin:0 0 18px;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:800 15px Poppins,sans-serif}
+.btn:disabled{opacity:.6}.btn.red{background:var(--red);color:#fff}.btn.yel{background:var(--yel);color:#141414}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,nav a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero img{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 28px rgba(215,20,26,.45))}
+.steam{animation:rise 3.2s ease-in-out infinite;transform-origin:center}
+.steam:nth-child(2){animation-delay:1s}.steam:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-18px)}}
+nav{position:sticky;top:0;z-index:5;background:var(--red);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,12px);scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+nav a.on{background:#141414}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,5vw,40px);line-height:1.05;margin:0 0 6px}
+h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;margin:0;color:#fff;background:var(--red);display:inline-block;padding:2px 16px;transform:rotate(-1.5deg);border-radius:4px}
+h3.blk{background:#141414}h3.org{background:#f08c00}h3.grn{background:#1f6b35}
+.note{color:var(--mute);margin:0 0 20px}
+.day{margin:26px 0 8px}
+.list{list-style:none;margin:12px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.list li{display:flex;align-items:baseline;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.nm{font-weight:600;flex:1}.nm small{display:block;color:var(--mute);font-weight:400;font-size:13.5px}
+.pr{flex:none;white-space:nowrap;background:var(--red);color:#fff;font-weight:800;font-size:15px;padding:4px 12px;border-radius:999px}
+.juice .pr{background:var(--grn);color:#fff}
+.pill{display:inline-block;font-size:12px;font-weight:800;background:var(--yel);color:#141414;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.alt{background:light-dark(#f3ebdf,#171717)}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,28px);display:grid;gap:14px;max-width:560px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,textarea,select{font:16px Poppins,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;min-height:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--red)}
+.err{color:var(--red);font-size:14px;margin:0;min-height:1em}
+.ok{display:none;background:#e9f7ee;color:#14532d;border-radius:12px;padding:14px 16px;font-size:15px}
+.ok.show{display:block}
+footer{background:#141414;color:#d8d0c6;text-align:center}
+footer .ph{font-family:Anton,Impact,sans-serif;font-size:26px;color:#fff;margin:0 0 4px}
+footer p{margin:4px 0}
+.credit{margin-top:22px;padding-top:16px;border-top:1px solid #2e2e2e;font-size:14px}
+.credit b{color:var(--yel)}
+@media(max-width:600px){header .wrap{grid-template-columns:1fr}.hero{order:-1;max-width:340px;margin:0 auto}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <p class="tag">Every meal is a masterpiece</p>
+   <h1>Chef Orleans<span>Cuisine</span></h1>
+   <p class="sub">Daily meals, spring rolls &amp; samosa, Orleans Sips juices. Mataheko, Dansoman.</p>
+   <div class="cta">
+    <a class="btn red" href="#meals">See the menu</a>
+    <a class="btn yel" href="#details">Leave your details</a>
+   </div>
+  </div>
+  <div class="hero"><img src="logo.png" alt="Chef Orleans Cuisine logo" width="481" height="453"></div>
+ </div>
+</header>
+
+<nav id="tabs" aria-label="Menu sections">
+ <a href="#meals">Daily meals</a>
+ <a href="#rolls">Spring rolls &amp; samosa</a>
+ <a href="#juices">Juices</a>
+ <a href="#details">Your details</a>
+</nav>
+
+<main>
+ <section class="band" id="meals"><div class="wrap">
+  <h2>Daily meals</h2>
+  <p class="note">Prices in Ghana cedis (GH₵).</p>
+  <div id="days"></div>
+ </div></section>
+
+ <section class="band alt" id="rolls"><div class="wrap">
+  <h2>Frozen spring rolls &amp; samosa</h2>
+  <p class="note">Crispy and tasty. Every pack is 20 pieces.</p>
+  <h3>Regular options</h3>
+  <ul class="list" id="regular"></ul>
+  <div class="day"><h3 class="blk">Special options</h3> <span class="pill">Pre-order only</span></div>
+  <ul class="list" id="special"></ul>
+ </div></section>
+
+ <section class="band juice" id="juices"><div class="wrap">
+  <h2>Orleans Sips juice menu</h2>
+  <p class="note">Real fruits, real goodness. Every juice is GH₵20.</p>
+  <ul class="list" id="juiceList"></ul>
+ </div></section>
+
+ <section class="band alt" id="details"><div class="wrap">
+  <h2>Leave your details</h2>
+  <p class="note">Join our customer list for offers, new dishes and pre-order updates. Your details go straight to Chef Orleans.</p>
+  <form id="f" novalidate>
+   <label>Full name<input id="name" autocomplete="name" required></label>
+   <div class="two">
+    <label>Phone / WhatsApp<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="024 000 0000" required></label>
+    <label>Email (optional)<input id="email" type="email" autocomplete="email"></label>
+   </div>
+   <div class="two">
+    <label>Birthday (optional)<input id="bday" type="date"></label>
+    <label>Area / location<input id="area" placeholder="e.g. Dansoman"></label>
+   </div>
+   <label>How did you hear about us?
+    <select id="heard"><option value="">Choose one</option><option>Instagram</option><option>TikTok</option><option>Snapchat</option><option>Friend or family</option><option>Walked past</option><option>Other</option></select>
+   </label>
+   <label>Order, favourite dish or feedback (optional)<textarea id="msg"></textarea></label>
+   <label class="chk"><input type="checkbox" id="optin" checked>Send me offers and updates on WhatsApp</label>
+   <p class="err" id="err" role="alert"></p>
+   <button class="btn red" type="submit">Send my details</button>
+   <div class="ok" id="ok" role="status"></div>
+  </form>
+ </div></section>
+</main>
+
+<footer class="band">
+ <p class="ph">0557275759 / 0245769324</p>
+ <p>Mataheko, Dansoman</p>
+ <p>Instagram &amp; TikTok: @cheforleanscuisine · Snapchat: @brodowura</p>
+ <p class="credit">Powered by <b>23 IT Consult</b></p>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=(n,p,sub)=>`<li><span class="nm">${esc(n)}${sub?`<small>${esc(sub)}</small>`:''}</span><span class="pr">GH₵${p}</span></li>`;
+const days=[
+ ['Monday','',[['Jollof & Chicken with Sautéed Vegetables',100],['Assorted Jollof',120],['Chek Chek Fried Rice',80],['Fried Rice & Chicken with Coleslaw',100]]],
+ ['Wednesday','org',[['Indomie / Assorted Spaghetti',70],['Rice & Chicken Stew with Sautéed Vegetables',100]]],
+ ['Friday','',[['Kenkey / Rice with Spicy Pigfeet Stew',80],['Yam / Rice with Palava Sauce',80],['Banku and Fish with Green Pepper Sauce',100]]]
+];
+document.getElementById('days').innerHTML=days.map(([d,c,items])=>`<div class="day"><h3 class="${c}">${d}</h3><ul class="list">${items.map(i=>row(i[0],i[1])).join('')}</ul></div>`).join('');
+document.getElementById('regular').innerHTML=[['Meat Spring Rolls',70],['Meat Samosa',70]].map(i=>row(i[0],i[1],'20 pieces')).join('');
+document.getElementById('special').innerHTML=[['Veggie Spring Rolls',80],['Veggie Samosa',80],['Chicken Spring Rolls',100],['Chicken Samosa',100]].map(i=>row(i[0],i[1],'20 pieces')).join('');
+const juices=[['Pine Me Up','Pineapple'],['Spicy Sunshine','Pineapple & ginger · mild or hot'],['Minty Pine','Pineapple & mint'],['Pineappy','Pineapple & apple'],['Watapine','Watermelon & pineapple'],['Pine Zest','Pineapple & orange'],['Zest Fresh','Orange'],['Melon Mood','Watermelon'],['Spicy Melon','Watermelon & ginger'],['Hibis Kiss','Sobolo'],['Village Brew','Asaana']];
+document.getElementById('juiceList').innerHTML=juices.map(j=>row(j[0],20,j[1])).join('');
+
+const links=[...document.querySelectorAll('#tabs a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+const go=()=>{const h=location.hash;if(h){const t=document.querySelector(h);if(t)t.scrollIntoView()}};
+window.addEventListener('hashchange',go);setTimeout(go,50);
+
+const f=document.getElementById('f'),err=document.getElementById('err'),ok=document.getElementById('ok');
+const v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{
+ e.preventDefault();err.textContent='';
+ const name=v('name'),phone=v('phone');
+ if(!name){err.textContent='Please enter your name.';document.getElementById('name').focus();return}
+ if(phone.replace(/\D/g,'').length<9){err.textContent='Please enter a valid phone number.';document.getElementById('phone').focus();return}
+ const q=new URLSearchParams({name,phone});
+ ['email','bday','area','heard','msg'].forEach(id=>{const x=v(id);if(x)q.set(id,x)});
+ q.set('optin',document.getElementById('optin').checked?'Yes':'No');
+ const url='https://script.google.com/macros/s/AKfycbz6ES0-D0nWdg_qdE-yIs1HD70RBGpdMmGYroLrLkJ0-SaH9DMcfW_lWAX-zYUA1mpb7g/exec?'+q.toString();
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+ fetch(url,{method:'GET',mode:'no-cors'}).then(()=>{
+  f.reset();document.getElementById('optin').checked=true;
+  ok.innerHTML='<b>Thank you!</b> Your details have been received by Chef Orleans Cuisine.';ok.classList.add('show');
+ }).catch(()=>{err.textContent='Could not send — please check your internet and try again.'})
+ .finally(()=>{btn.disabled=false;btn.textContent='Send my details'});
+});
+}
+</script>
+</body>
+</html>
